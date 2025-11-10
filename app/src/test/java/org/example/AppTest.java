@@ -7,8 +7,27 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class AppTest {
-    @Test void appHasAGreeting() {
-        App classUnderTest = new App();
-        assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+    @Test void serializing() {
+        avlTree tree = new avlTree();
+        tree.insert(3);
+        tree.insert(4);
+        tree.insert(5);
+        tree.insert(6);
+
+        String str = tree.serializeReturn();
+        assertEquals("4 3 5 nil nil nil 6 ", str);
+
+        tree.delete(6);
+        String str2 = tree.serializeReturn();
+        assertEquals("4 3 5 ", str2);
+
+        tree.deserialize(str2);
+        String str3 = tree.serializeReturn();
+        assertEquals("4 3 5 ", str3);
+
+        String newTree = "1 2 3 4 5";
+        tree.deserialize(newTree);
+        String str4 = tree.serializeReturn();
+        assertEquals("4 2 5 1 nil 3 ", str4);
     }
 }

@@ -4,11 +4,20 @@
 package org.example;
 
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
-
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        avlTree tree = new avlTree();
+        tree.insert(3);
+        tree.insert(4);
+        tree.insert(5);
+        tree.insert(6);
+    
+        // Prints out a serialized tree which might look like "4,3,5,nil,nil,nil,6"
+        // The actual output will depend on the pattern you use to serialize the tree
+        tree.serialize();
+    
+        // Deletes a node from the tree
+        tree.delete(6);
+
+        tree.deserialize(tree.serializeReturn());
     }
 }
